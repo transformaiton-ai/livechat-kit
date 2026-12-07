@@ -1,0 +1,10 @@
+# Last updated: 2026-12-07 14:05 — Example coffee shop: files never committed.
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.env.local
+
+# Live Chat kit: the chat's saved data (settings, chats, bookings, encrypted keys)
+.livechat-data/

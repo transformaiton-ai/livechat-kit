@@ -1,0 +1,8 @@
+# Last updated: 2026-12-07 14:10 — Live Chat kit: files never committed.
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.env
+.env*.local
+.livechat-data/
