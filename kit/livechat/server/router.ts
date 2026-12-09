@@ -1,4 +1,4 @@
-// Last updated: 2026-12-07 14:05 — Live Chat kit: every /api/livechat/... request (the widget's and the admin's) comes through here.
+// Last updated: 2026-12-09 13:24 — Live Chat kit: every /api/livechat/... request (the widget's and the admin's) comes through here.
 import { livechatConfig } from "../config";
 import { SECRET_NAMES, SECTIONS, type Booking, type Chat, type PublicConfig, type Section, type SecretName } from "../shared/types";
 import { STATUS_TEXT, aiStatus, testAi, usageNow } from "./ai";
@@ -208,7 +208,7 @@ async function admin(req: Request, method: "GET" | "POST", path: string): Promis
             id: c.id,
             updatedAt: c.updatedAt,
             page: c.page ?? "",
-            first: c.turns.find((t) => t.from === "me")?.text ?? "",
+            first: c.turns.find((t) => t.from === "me")?.text ?? c.lead?.message ?? (c.bookings?.length ? "Booked in the chat" : ""),
             messages: c.turns.filter((t) => t.from === "me").length,
             lead: c.lead ? `${c.lead.name} <${c.lead.email}>` : "",
             handoff: !!c.handoff,
@@ -216,7 +216,8 @@ async function admin(req: Request, method: "GET" | "POST", path: string): Promis
             unknown: c.unknown ?? 0,
             usd: c.usd ?? 0,
           }))
-          .filter((c) => c.messages > 0),
+          // a chat counts once the visitor typed something, left a message or booked (buttons alone count too)
+          .filter((c) => c.messages > 0 || !!c.lead || c.bookings > 0),
       });
     }
     if (path === "chat") {

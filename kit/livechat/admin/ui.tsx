@@ -1,4 +1,4 @@
-// Last updated: 2026-12-07 14:05 — Live Chat kit admin: shared pieces (calling the server, the section editor, small controls, styles).
+// Last updated: 2026-12-09 13:24 — Live Chat kit admin: shared pieces (calling the server, the section editor, small controls, styles).
 "use client";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
@@ -143,6 +143,7 @@ export const CSS = `
 .lck .checks button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid #e5e7eb;background:#fff}
 .lck .checks button.ok{border-color:#bbf7d0;background:#f0fdf4;color:#166534}
 .lck .grid{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:start}
+.lck .pane{min-width:0;width:auto;max-width:none;margin:0;padding:0} /* a plain div, so the site's own CSS for main/section can't squeeze it */
 .lck nav{display:flex;flex-direction:column;gap:2px;position:sticky;top:16px}
 .lck nav button{all:unset;cursor:pointer;padding:9px 12px;border-radius:10px;font-weight:600;color:#374151;font-size:14.5px}
 .lck nav button:hover{background:#f3f4f6}.lck nav button.on{background:#111827;color:#fff}

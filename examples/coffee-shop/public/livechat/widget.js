@@ -1,4 +1,4 @@
-/* Last updated: 2026-12-07 14:05 — Live Chat kit: the chat bubble. One file, no build step, works on any website.
+/* Last updated: 2026-12-09 13:27 — Live Chat kit: the chat bubble. One file, no build step, works on any website.
  *
  * On the website that runs the kit (Next.js), the <LiveChat /> component loads it. On any other website
  * (WordPress, Wix, plain HTML...), add one line before </body>:
@@ -139,7 +139,7 @@
     "form.in button:disabled{opacity:.45;cursor:default}",
     ".foot{padding:0 10px 8px;background:#fff;text-align:center;font-size:11px;color:#9ca3af}",
     ".foot button{border:0;background:none;color:inherit;font-size:11px;text-decoration:underline;cursor:pointer}",
-    "@media (max-width:640px){.panel{position:fixed;inset:0;width:auto;height:auto;border-radius:0;bottom:auto}.lc.open .launcher{display:none}}",
+    "@media (max-width:640px){.panel{position:fixed;inset:0;width:auto;height:auto;border-radius:0}.lc.open .launcher{display:none}}",
   ].join("\n");
 
   function logoEl() {
@@ -162,8 +162,9 @@
     els.input = h("input", { type: "text", maxlength: "800", placeholder: "Type your message", "aria-label": "Your message" });
     els.send = h("button", { type: "submit", text: "Send" });
     els.form = h("form", { class: "in", onsubmit: function (e) { e.preventDefault(); typed(); } }, [els.input, els.send]);
+    var sub = [b.business, cfg.live ? "AI assistant" : ""].filter(Boolean).join(" · "); // nothing under the name when both are empty
     els.panel = h("div", { class: "panel", role: "dialog", "aria-label": b.assistant, hidden: true }, [
-      h("header", null, [logoEl(), h("div", { class: "t" }, [h("b", { text: b.assistant }), h("small", { text: (b.business ? b.business + " · " : "") + (cfg.live ? "AI assistant" : "Assistant") })]), h("button", { class: "x", type: "button", "aria-label": "Close chat", text: "×", onclick: close })]),
+      h("header", null, [logoEl(), h("div", { class: "t" }, [h("b", { text: b.assistant }), sub ? h("small", { text: sub }) : null]), h("button", { class: "x", type: "button", "aria-label": "Close chat", text: "×", onclick: close })]),
       els.body,
       els.form,
       h("div", { class: "foot" }, [cfg.live ? "AI answers can be wrong · " : "", h("button", { type: "button", text: "Start over", onclick: restart })]),

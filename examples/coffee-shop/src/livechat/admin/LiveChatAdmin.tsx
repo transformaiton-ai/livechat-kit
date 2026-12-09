@@ -1,4 +1,4 @@
-// Last updated: 2026-12-07 14:05 — Live Chat kit admin: the Admin → Live Chat screen (sign-in, set-up checklist, tabs).
+// Last updated: 2026-12-09 13:24 — Live Chat kit admin: the Admin → Live Chat screen (sign-in, set-up checklist, tabs).
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -121,7 +121,7 @@ export function LiveChatAdmin() {
         <nav aria-label="Live Chat sections">
           {TABS.map(([k, label]) => (k === "-" ? <hr key={k} /> : <button key={k} type="button" className={tab === k ? "on" : ""} onClick={() => go(k)}>{label}{k === "training" && state.unanswered.length ? ` (${state.unanswered.length})` : ""}</button>))}
         </nav>
-        <main><Tab key={tab} ctx={ctx} /></main>
+        <div className="pane"><Tab key={tab} ctx={ctx} /></div>
       </div>
       {toastMsg && <div className={`toast ${toastMsg.bad ? "bad" : ""}`} role="status">{toastMsg.text}</div>}
     </div>
